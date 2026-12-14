@@ -1,0 +1,8 @@
+{
+  "name": "rimraf",
+  "version": "3.0.3-compat",
+  "description": "Local stand-in for rimraf 2/3 that removes literal paths with fs.rm, so the vulnerable glob 7 is no longer installed",
+  "main": "index.js",
+  "license": "ISC",
+  "private": true
+}
