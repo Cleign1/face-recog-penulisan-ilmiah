@@ -28,8 +28,11 @@ overrides:
   yaml@>=2 <2.8.3: ^2.8.3
 
 patchedDependencies:
+  '@mapbox/node-pre-gyp@1.0.9':
+    hash: nyd2kj6igjcxktdrror2jax32u
+    path: patches/@mapbox__node-pre-gyp@1.0.9.patch
   '@tensorflow/tfjs-node@4.20.0':
-    hash: xasr7flawvgbfqitgymosnujiy
+    hash: 4voiompopcddm3aywdbdft42gu
     path: patches/@tensorflow__tfjs-node@4.20.0.patch
 
 importers:
@@ -47,7 +50,7 @@ importers:
         version: 6.0.1(prisma@6.0.1)
       '@tensorflow/tfjs-node':
         specifier: ^4.20.0
-        version: 4.20.0(patch_hash=xasr7flawvgbfqitgymosnujiy)(encoding@0.1.13)(seedrandom@3.0.5)
+        version: 4.20.0(patch_hash=4voiompopcddm3aywdbdft42gu)(encoding@0.1.13)(seedrandom@3.0.5)
       '@vladmandic/face-api':
         specifier: ^1.7.13
         version: 1.7.13
@@ -3505,7 +3508,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.4.15
 
-  '@mapbox/node-pre-gyp@1.0.9(encoding@0.1.13)':
+  '@mapbox/node-pre-gyp@1.0.9(patch_hash=nyd2kj6igjcxktdrror2jax32u)(encoding@0.1.13)':
     dependencies:
       detect-libc: 2.0.3
       https-proxy-agent: 5.0.1
@@ -3980,9 +3983,9 @@ snapshots:
     dependencies:
       '@tensorflow/tfjs-core': 4.20.0(encoding@0.1.13)
 
-  '@tensorflow/tfjs-node@4.20.0(patch_hash=xasr7flawvgbfqitgymosnujiy)(encoding@0.1.13)(seedrandom@3.0.5)':
+  '@tensorflow/tfjs-node@4.20.0(patch_hash=4voiompopcddm3aywdbdft42gu)(encoding@0.1.13)(seedrandom@3.0.5)':
     dependencies:
-      '@mapbox/node-pre-gyp': 1.0.9(encoding@0.1.13)
+      '@mapbox/node-pre-gyp': 1.0.9(patch_hash=nyd2kj6igjcxktdrror2jax32u)(encoding@0.1.13)
       '@tensorflow/tfjs': 4.20.0(encoding@0.1.13)(seedrandom@3.0.5)
       adm-zip: 0.6.1
       google-protobuf: 3.21.2

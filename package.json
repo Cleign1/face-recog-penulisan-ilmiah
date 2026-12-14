@@ -76,7 +76,8 @@
       "yaml@>=2 <2.8.3": "^2.8.3"
     },
     "patchedDependencies": {
-      "@tensorflow/tfjs-node@4.20.0": "patches/@tensorflow__tfjs-node@4.20.0.patch"
+      "@tensorflow/tfjs-node@4.20.0": "patches/@tensorflow__tfjs-node@4.20.0.patch",
+      "@mapbox/node-pre-gyp@1.0.9": "patches/@mapbox__node-pre-gyp@1.0.9.patch"
     }
   }
 }
