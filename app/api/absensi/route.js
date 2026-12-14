@@ -52,7 +52,7 @@ export async function POST(req) {
             return NextResponse.json({
                 presensi: null,
                 message: 'Data tidak valid',
-                errors: error.errors
+                errors: error.issues
             }, { status: 400 });
         }
         return NextResponse.json({

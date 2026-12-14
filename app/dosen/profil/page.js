@@ -87,7 +87,7 @@ export default function ProfilDosen() {
       if (error instanceof z.ZodError) {
         // Handle Zod validation errors
         const newErrors = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           newErrors[err.path[0]] = err.message;
         });
         setErrors(newErrors);
