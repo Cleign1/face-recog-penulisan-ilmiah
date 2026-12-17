@@ -1,27 +1,52 @@
 diff --git a/scripts/resources.js b/scripts/resources.js
-index 0611d8f9a39552c79d588b27c7460df609d722b2..1b9550dc37d12031362f9c297052f16e1019c1fa 100644
+index 0611d8f9a39552c79d588b27c7460df609d722b2..26aabaeadc3aff9a6e550e32a8e510c10d1c6c2a 100644
 --- a/scripts/resources.js
 +++ b/scripts/resources.js
-@@ -79,8 +79,21 @@ async function downloadAndUnpackResource(uri, destPath, callback) {
+@@ -20,7 +20,7 @@ const http = require('http');
+ const https = require('https');
+ const HttpsProxyAgent = require('https-proxy-agent');
+ const path = require('os').platform() === 'win32' ? require('path') :
+-                                                    require('path').win32;
++                                                 require('path').win32;
+ const ProgressBar = require('progress');
+ const tar = require('tar');
+ const url = require('url');
+@@ -79,12 +79,35 @@ async function downloadAndUnpackResource(uri, destPath, callback) {
              }
            });
      } else if (uri.endsWith('.tar.gz')) {
-+      const libraryLinks = new Map();
-       response.on('data', chunk => bar.tick(chunk.length))
+-      response.on('data', chunk => bar.tick(chunk.length))
 -          .pipe(tar.x({C: destPath, strict: true}))
-+          .pipe(tar.x({
-+            C: destPath,
-+            strict: true,
-+            filter: (entryPath, entry) => {
-+              if (entry.type === 'SymbolicLink' &&
-+                  /^lib\/libtensorflow(?:_framework)?\.so(?:\.2)?$/.test(
-+                      entryPath.replace(/^\.\//, ''))) {
-+                entry.linkpath = libraryLinks.get(entry.linkpath) || entry.linkpath;
-+                libraryLinks.set(entryPath.split('/').pop(), entry.linkpath);
-+              }
-+              return true;
-+            }
-+          }))
-           .on('close', () => {
+-          .on('close', () => {
++      const libraryLinks = new Map();
++      async function* withProgress(stream) {
++        for await (const chunk of stream) {
++          bar.tick(chunk.length);
++          yield chunk;
++        }
++      }
++      tar.extract({
++        input: withProgress(response),
++        cwd: destPath,
++        strict: true,
++        filter: (entryPath, entry) => {
++          if (entry.type === 'SymbolicLink' &&
++              /^lib\/libtensorflow(?:_framework)?\.so(?:\.2)?$/.test(
++                  entryPath.replace(/^\.\//, ''))) {
++            entry.linkpath = libraryLinks.get(entry.linkpath) || entry.linkpath;
++            libraryLinks.set(entryPath.split('/').pop(), entry.linkpath);
++          }
++          return true;
++        }
++      })
++          .then(() => {
              if (callback !== undefined) {
                callback();
+             }
++          }, error => {
++            process.nextTick(() => {
++              throw error;
++            });
+           });
+     } else {
+       throw new Error(`Unsupported packed resource: ${uri}`);

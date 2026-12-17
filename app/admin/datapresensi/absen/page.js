@@ -69,7 +69,7 @@ export default function TambahPresensiManual() {
       
     } catch (error) {
       if (error instanceof z.ZodError) {
-        toast.error(`Validation Error: ${error.errors.map(err => err.message).join(', ')}`);
+        toast.error(`Validation Error: ${error.issues.map(err => err.message).join(', ')}`);
       } else {
         toast.error(`Error: ${error.message}`);
       }

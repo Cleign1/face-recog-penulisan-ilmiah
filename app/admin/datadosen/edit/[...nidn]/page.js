@@ -109,7 +109,7 @@ const EditDataDosen = () => {
       if (error instanceof z.ZodError) {
         // If there are validation errors, update the errors state
         const errorMessages = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           errorMessages[err.path[0]] = err.message;
         });
         setErrors(errorMessages);
